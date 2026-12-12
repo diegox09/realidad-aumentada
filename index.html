@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conoce el extintor en realidad aumentada · Inducción SST</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
+<style>
+  :root { --azul: #0572B5; --azul-osc: #034A78; --rojo: #C81E1E; --fondo: #F3F7FB; --texto: #14212B; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); }
+  header { background: var(--azul); color: #fff; padding: 18px 20px 16px; }
+  header small { display: block; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: #BFE3FA; font-size: 12px; }
+  header h1 { margin: 4px 0 2px; font-size: 24px; }
+  header p { margin: 0; font-size: 15px; color: #E3F2FC; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; }
+  .visor { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.08); overflow: hidden; }
+  model-viewer { width: 100%; height: 62vh; min-height: 360px; background: linear-gradient(#ffffff, #E7EEF5); --poster-color: transparent; }
+  .hotspot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: var(--azul); color: #fff;
+             font-weight: 700; font-size: 13px; box-shadow: 0 1px 4px rgba(0,0,0,.35); cursor: pointer; padding: 0; }
+  .hotspot[data-visible] { opacity: 1; }
+  .hotspot { opacity: 1; }
+  .hotspot.activo { background: var(--rojo); }
+  #ar-boton { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--azul); color: #fff;
+              border: 0; border-radius: 999px; padding: 12px 20px; font-size: 16px; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  .info { padding: 14px 18px 18px; border-top: 1px solid #E3E9EF; min-height: 96px; }
+  .info h2 { margin: 0 0 4px; font-size: 18px; color: var(--azul-osc); }
+  .info p { margin: 0; font-size: 15px; line-height: 1.45; }
+  .ayuda { font-size: 14px; color: #4A5A66; margin: 10px 2px 18px; }
+  section.pasos { background: #fff; border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(0,0,0,.08); margin-top: 16px; }
+  section.pasos h2 { margin: 0 0 10px; font-size: 18px; color: var(--azul-osc); }
+  ol { margin: 0; padding-left: 22px; } li { margin: 6px 0; line-height: 1.45; }
+  .nota { font-size: 13px; color: #5A6B78; margin-top: 14px; }
+  .sin-ra { display: none; font-size: 14px; background: #FFF6E0; border: 1px solid #F0D58A; border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <small>Sistema de Información CORPRODINCO · Ruta Formativa</small>
+  <h1>Conoce el extintor</h1>
+  <p>Inducción en seguridad y salud en el trabajo (SST) con realidad aumentada</p>
+</header>
+<main>
+  <p class="ayuda">Gira el extintor con el dedo y toca cada número para conocer sus partes. En un celular compatible, pulsa <b>Ver en tu espacio</b> para ponerlo sobre tu mesa o en el piso, a tamaño real.</p>
+  <div class="visor">
+    <model-viewer id="mv" src="extintor.glb" alt="Modelo 3D de un extintor portátil con sus partes señaladas"
+      ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" camera-controls touch-action="pan-y"
+      camera-orbit="25deg 75deg 1.2m" field-of-view="30deg" shadow-intensity="1" exposure="1.05" interaction-prompt="auto">
+      <button slot="ar-button" id="ar-boton">📱 Ver en tu espacio</button>
+      <button class="hotspot" slot="hotspot-1" data-position="0.045 0.512 0.05" data-normal="0 0 1" data-parte="1">1</button>
+      <button class="hotspot" slot="hotspot-2" data-position="0 0.465 0.04" data-normal="0 0 1" data-parte="2">2</button>
+      <button class="hotspot" slot="hotspot-3" data-position="0.12 0.55 0" data-normal="1 0 0" data-parte="3">3</button>
+      <button class="hotspot" slot="hotspot-4" data-position="-0.09 0.20 0.012" data-normal="-1 0 0" data-parte="4">4</button>
+      <button class="hotspot" slot="hotspot-5" data-position="0 0.20 0.077" data-normal="0 0 1" data-parte="5">5</button>
+    </model-viewer>
+    <div class="info" id="info">
+      <h2>Toca un número</h2>
+      <p>Cada número señala una parte del extintor que debes reconocer antes de una emergencia.</p>
+    </div>
+  </div>
+  <p class="sin-ra" id="sin-ra">Tu dispositivo no muestra la realidad aumentada. Puedes seguir explorando el modelo en 3D en esta pantalla.</p>
+
+  <section class="pasos">
+    <h2>Cómo usarlo, en cuatro pasos</h2>
+    <ol>
+      <li><b>Hala el pasador</b> de seguridad, rompiendo el sello.</li>
+      <li><b>Apunta</b> la boquilla a la base del fuego, no a las llamas, desde una distancia segura.</li>
+      <li><b>Presiona</b> la palanca de forma sostenida.</li>
+      <li><b>Barre</b> de lado a lado sobre la base del fuego hasta apagarlo.</li>
+    </ol>
+    <p class="nota">Antes de usarlo, avisa y asegúrate de tener una salida a tu espalda. Si el fuego crece, evacúa. Este recurso es de apoyo: sigue siempre el plan de emergencias de tu sede y las indicaciones de la brigada.</p>
+  </section>
+  <p class="nota">Modelo 3D simplificado elaborado para la Ruta Formativa. Visor: &lt;model-viewer&gt; de Google (código abierto, licencia Apache 2.0).</p>
+</main>
+<script>
+  const partes = {
+    1: ["Pasador de seguridad", "Evita que la palanca se accione por accidente. Debe estar puesto y con el sello sin romper. Es lo primero que se retira para usar el extintor."],
+    2: ["Manómetro", "Indica la presión. La aguja debe estar en la zona verde; si está fuera, el extintor no está listo y debes reportarlo."],
+    3: ["Palanca y manija", "La manija de abajo sirve para cargarlo. Al apretar la palanca de arriba contra la manija sale el agente extintor."],
+    4: ["Manguera y boquilla", "Dirigen el agente extintor. Se apuntan siempre a la base del fuego."],
+    5: ["Etiqueta", "Indica el tipo de fuego para el que sirve el extintor (clase A, B, C…), las instrucciones y la fecha de la última recarga."]
+  };
+  const info = document.getElementById("info");
+  document.querySelectorAll(".hotspot").forEach(b => b.addEventListener("click", () => {
+    const [t, d] = partes[b.dataset.parte];
+    info.innerHTML = `<h2>${b.dataset.parte}. ${t}</h2><p>${d}</p>`;
+    document.querySelectorAll(".hotspot").forEach(x => x.classList.toggle("activo", x === b));
+  }));
+  const mv = document.getElementById("mv");
+  mv.addEventListener("load", () => {
+    if (!mv.canActivateAR) document.getElementById("sin-ra").style.display = "block";
+  });
+</script>
+</body>
+</html>
